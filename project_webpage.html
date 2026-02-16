@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAN Network Security Project</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --text:#e9ecf4;
+      --muted:#b6bed6;
+      --accent:#7aa7ff;
+      --line:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 20% 0%, rgba(122,167,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(160,255,207,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    header{
+      padding:48px 20px 28px;
+      max-width:980px;
+      margin:0 auto;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.2px;
+      background: rgba(255,255,255,.04);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height:1.15;
+    }
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      max-width: 72ch;
+      font-size: 16px;
+    }
+    main{
+      max-width:980px;
+      margin:0 auto;
+      padding: 0 20px 60px;
+      display:grid;
+      gap:16px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.88);
+      border-radius:16px;
+      padding:18px 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+    }
+    .span-7{grid-column: span 7;}
+    .span-5{grid-column: span 5;}
+    .span-12{grid-column: span 12;}
+    ul{
+      margin:10px 0 0;
+      padding-left: 18px;
+      color:var(--muted);
+    }
+    li{margin:8px 0}
+    a{
+      color:var(--accent);
+      text-decoration:none;
+    }
+    a:hover{text-decoration:underline}
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .pill{
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    footer{
+      max-width:980px;
+      margin:0 auto;
+      padding: 18px 20px 40px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+    }
+    @media (max-width: 860px){
+      .span-7,.span-5{grid-column: span 12;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">ENSC 427 · Project Web Page</span>
+    <h1>Security Analysis of General CAN Networks</h1>
+    <p class="lead">
+      This project explores security weaknesses in Controller Area Network (CAN) systems and evaluates practical defenses
+      using a fully software-based testbed. Instead of focusing only on in-vehicle networks, the work treats CAN as a
+      general-purpose industrial and embedded networking protocol, where security and real-time constraints must be balanced.
+    </p>
+    <div class="meta">
+      <span class="pill"><strong>Platform:</strong> Linux SocketCAN (vcan)</span>
+      <span class="pill"><strong>Focus:</strong> Attacks + IDS + Overhead</span>
+      <span class="pill"><strong>Outputs:</strong> Logs, metrics, graphs</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card span-7">
+        <h2>Project Overview</h2>
+        <p>
+          CAN is dependable and lightweight, but it lacks message authentication, encryption, and access control. Since all nodes receive CAN traffic, any device that has access to the bus can inject or replay messages and potentially disrupt normal communication. In this project, we build a reproducible simulation environment using Linux SocketCAN and
+          generate CAN traffic using C programs and existing CAN tools. We then inject attack traffic (e.g., flooding/DoS, fuzzing,
+          spoofing/impersonation) and measure how these attacks affect latency and bus load.
+        </p>
+        <p style="margin-top:10px;">
+          We also investigate defense ideas from recent research, especially intrusion detection approaches designed to be lightweight
+          enough for resource-constrained systems. The goal is to compare detection effectiveness with performance impact, and to
+          summarize the practical trade-offs between improving security and preserving real-time behavior.
+        </p>
+      </div>
+
+      <div class="card span-5">
+        <h2>Planned Experiments</h2>
+        <ul>
+          <li><strong>Baseline traffic:</strong> periodic ECU-style messages at different rates and IDs.</li>
+          <li><strong>DoS / flooding:</strong> high-priority ID spam to starve legitimate traffic.</li>
+          <li><strong>Fuzzing:</strong> randomized IDs/payloads to trigger abnormal behavior.</li>
+          <li><strong>Impersonation:</strong> spoofed IDs to imitate a legitimate sender.</li>
+          <li><strong>Evaluation:</strong> latency (avg/95th), jitter, load estimate, and detection accuracy.</li>
+        </ul>
+      </div>
+
+      <div class="card span-12">
+        <h2>Five Key References</h2>
+        <p>These papers motivate the security issues, IDS approaches, and low-overhead defenses used as inspiration for this project:</p>
+        <ol style="margin:10px 0 0; padding-left:18px; color:var(--muted);">
+          <li>
+            Yu, Z., Liu, Y., Li, R., &amp; Chang, W. (2025).
+            <em>LIDS: A Lightweight Intrusion Detection System for Controller Area Network</em>.
+            IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems.
+          </li>
+          <li>
+            Khandelwal, S., &amp; Shreejith, S. (2025).
+            <em>SecCAN: An Extended CAN Controller with Embedded Intrusion Detection</em>.
+            IEEE Embedded Systems Letters (early access).
+          </li>
+          <li>
+            Natale, T., Dibenedetto, M., &amp; Dell’Olio, F. (2025).
+            <em>Design and Experimental Validation of Secure Controller Area Network Messaging with the Advanced Encryption Standard</em>.
+            IEEE Embedded Systems Letters (early access).
+          </li>
+          <li>
+            Jeong, W., Han, S., Choi, E., Lee, S., &amp; Choi, J.-W. (2020).
+            <em>CNN-Based Adaptive Source Node Identifier for Controller Area Network (CAN)</em>.
+            IEEE Transactions on Vehicular Technology, 69(11).
+          </li>
+          <li>
+            Zhang, X., Cui, X., Cheng, K., &amp; Zhang, L. (2020).
+            <em>A Convolutional Encoder Network for Intrusion Detection in Controller Area Networks</em>.
+            16th International Conference on Computational Intelligence and Security (CIS).
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Last updated: February 2026 · Author: Project Team #17</div>
+  </footer>
+</body>
+</html>
